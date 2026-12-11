@@ -134,3 +134,5 @@ Say the wake word first, then your command. Example phrases:
 - The live UI is opened from `edith/edith_ui.html`.
 - The `Start_EDITH.bat` launcher is the easiest Windows start path.
 - Use the `edith` folder as your working directory for all Python commands.
+
+## All rights reserved by repo's owner 

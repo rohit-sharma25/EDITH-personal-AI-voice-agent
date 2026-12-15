@@ -138,3 +138,26 @@
 2026-07-19 | FIX | Config | Added missing apps to known_resources.json: google_chrome (alias for chrome), vs (alias for vs code), camera, tele (alias for telegram), chatgpt. | These were all logged as "Unknown app request" failures in history.md — now they resolve to real app paths.
 2026-07-19 | FIX | Executor | Rewrote close_website() to target specific tabs via Selenium close_browser_tab() instead of taskkill on all browser processes. Falls back to close_browser() if Selenium tab targeting fails. | Previous implementation killed all browser processes — destroys user session state. Tab-level close preserves other open tabs.
 2026-07-19 | FIX | Docs | Fixed edith-os.md header from 'edith_os.md' to 'edith-os.md' to match actual filename. | Cosmetic — filename used hyphen, header used underscore. Now consistent.
+2026-12-11 21:58:29 | INFO | Executor | Falling back to simple action execution | open youtube
+2026-12-11 21:58:29 | INFO | Executor | Execute single action | open youtube
+2026-12-11 21:58:32 | INFO | Executor | open_known_site | target=youtube; result=https://www.youtube.com
+2026-12-11 21:58:32 | INFO | Executor | fallback_action | target=open youtube; result=True
+2026-12-11 21:58:58 | INFO | Executor | Falling back to simple action execution | open youtube and search for songs on the youtube
+2026-12-11 21:58:58 | INFO | Executor | Execute single action | open youtube and search for songs on the youtube
+2026-12-11 21:58:58 | INFO | Executor | Open app requested | app=youtube and search for songs on the youtube
+2026-12-11 21:59:04 | ERROR | Executor | Unknown app request: youtube and search for songs on the youtube
+2026-12-11 21:59:04 | INFO | Executor | fallback_action | target=open youtube and search for songs on the youtube; result=False
+2026-12-11 21:59:12 | INFO | Executor | Falling back to simple action execution | search for songs
+2026-12-11 21:59:12 | INFO | Executor | Execute single action | search for songs
+2026-12-11 21:59:12 | INFO | Executor | fallback_action | target=search for songs; result=True
+2026-12-15 23:03:40 | ERROR | ResearchAgent | SERPER_API_KEY is not set in .env. Cannot search.
+2026-12-15 23:03:41 | INFO | ResearchAgent | Starting research and summary | what is python
+2026-12-15 23:03:41 | ERROR | ResearchAgent | SERPER_API_KEY is not set in .env. Cannot search.
+2026-12-15 23:03:41 | ERROR | ResearchAgent | Gemini API summarisation failed for 'what is python': 403 Your API key was reported as leaked. Please use another API key. | exception=google.api_core.exceptions.PermissionDenied: 403 Your API key was reported as leaked. Please use another API key.
+2026-12-15 23:04:18 | INFO | Executor | Execute single action | open notepad
+2026-12-15 23:04:18 | INFO | Executor | Open app requested | app=notepad
+2026-12-15 23:04:22 | ERROR | Executor | App not found in file system: notepad
+2026-12-15 23:04:28 | INFO | TestReport | ping
+2026-12-15 23:21:58 | INFO | ResearchAgent | Starting research and summary | voice wake edith
+2026-12-15 23:21:58 | ERROR | ResearchAgent | SERPER_API_KEY is not set in .env. Cannot search.
+2026-12-15 23:21:59 | ERROR | ResearchAgent | Gemini API summarisation failed for 'voice wake edith': 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}} | exception=google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}

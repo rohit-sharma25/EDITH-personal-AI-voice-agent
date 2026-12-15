@@ -6,7 +6,10 @@ import time
 import datetime
 import requests
 import schedule
-import google.generativeai as genai
+try:
+    from google import genai as google_genai
+except ImportError:
+    google_genai = None  # old package fallback handled below
 from dotenv import load_dotenv
 
 from execution.voice_engine import speak
@@ -21,9 +24,15 @@ load_dotenv()
 SERPER_API_KEY = os.getenv("SERPER_API_KEY")
 GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
-# Configure Gemini
-if GEMINI_API_KEY:
-    genai.configure(api_key=GEMINI_API_KEY)
+# Configure Gemini (new google-genai package)
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
+_gemini_client = None
+if GEMINI_API_KEY and google_genai is not None:
+    try:
+        _gemini_client = google_genai.Client(api_key=GEMINI_API_KEY)
+    except Exception as _e:
+        print(f"[ResearchAgent] Gemini client init failed: {_e}")
+        _gemini_client = None
 
 def search_web(query: str) -> list[dict]:
     """
@@ -126,9 +135,11 @@ def research_and_summarise(query: str) -> str:
     prompt += f"Search Results:\n{context}"
     
     try:
-        model = genai.GenerativeModel('gemini-2.0-flash')
-        response = model.generate_content(prompt)
-        summary = response.text.strip()
+        if _gemini_client is not None:
+            response = _gemini_client.models.generate_content(model=GEMINI_MODEL, contents=prompt)
+            summary = response.text.strip()
+        else:
+            raise RuntimeError("Gemini client not available (check GEMINI_API_KEY / google-genai install)")
         
         # Remove markdown symbols for better text-to-speech output
         summary = summary.replace("*", "").replace("#", "")
@@ -139,7 +150,17 @@ def research_and_summarise(query: str) -> str:
         error = f"Gemini API summarisation failed for '{query}': {e}"
         print(error)
         log_error("ResearchAgent", error, e)
-        return "I encountered an error while trying to summarise the research."
+        # Fallback: return search snippets + internal notes so the answer still works with a bad/leaked key
+        parts = []
+        if internal_matches:
+            parts.append("I found some internal EDITH notes:")
+            for m in internal_matches:
+                parts.append(f"From {m['file']}: {m['snippet']}")
+        if results:
+            parts.append("Here is what I found on the web:")
+            for r in results[:3]:
+                parts.append(f"{r['title']}: {r['snippet']} ({r['url']})")
+        return "\n".join(parts) if parts else "I encountered an error while trying to summarise the research."
 
 def search_internal_context(query: str, max_results: int = 3) -> list[dict]:
     """Search EDITH local files for relevant internal context."""

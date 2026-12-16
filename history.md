@@ -161,3 +161,11 @@
 2026-12-15 23:21:58 | INFO | ResearchAgent | Starting research and summary | voice wake edith
 2026-12-15 23:21:58 | ERROR | ResearchAgent | SERPER_API_KEY is not set in .env. Cannot search.
 2026-12-15 23:21:59 | ERROR | ResearchAgent | Gemini API summarisation failed for 'voice wake edith': 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}} | exception=google.genai.errors.ClientError: 403 PERMISSION_DENIED. {'error': {'code': 403, 'message': 'Your API key was reported as leaked. Please use another API key.', 'status': 'PERMISSION_DENIED'}}
+2026-12-16 12:50:33 | ERROR | ResearchAgent | SERPER_API_KEY is not set in .env. Cannot search.
+2026-12-16 13:11:34 | INFO | Executor | Groq intent parsed | {'intent': 'open', 'type': 'website', 'target': 'youtube', 'parameters': ''}
+2026-12-16 13:11:48 | INFO | Executor | Groq intent parsed | {'intent': 'open', 'type': 'application', 'target': 'whatsapp', 'parameters': ''}
+2026-12-16 13:11:48 | INFO | Executor | Open app requested | app=whatsapp
+2026-12-16 13:11:51 | ERROR | Executor | App not found in file system: whatsapp
+2026-12-16 13:12:00 | INFO | Executor | Groq intent parsed | {'intent': 'open', 'type': 'application', 'target': 'whatsapp', 'parameters': ''}
+2026-12-16 13:12:00 | INFO | Executor | Open app requested | app=whatsapp
+2026-12-16 13:12:04 | ERROR | Executor | App not found in file system: whatsapp

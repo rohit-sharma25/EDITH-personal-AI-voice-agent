@@ -9,7 +9,7 @@ load_dotenv()
 # Called by executor.py on EVERY command. NOT used for answering questions or web search.
 # If the Groq key is missing/invalid, a simple local rule-based parser is used so commands still work.
 
-GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant")
+GROQ_MODEL = os.getenv("GROQ_MODEL", "openai/gpt-oss-20b")
 
 
 class GroqEngine:

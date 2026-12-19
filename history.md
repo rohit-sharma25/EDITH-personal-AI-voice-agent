@@ -169,3 +169,12 @@
 2026-12-16 13:12:00 | INFO | Executor | Groq intent parsed | {'intent': 'open', 'type': 'application', 'target': 'whatsapp', 'parameters': ''}
 2026-12-16 13:12:00 | INFO | Executor | Open app requested | app=whatsapp
 2026-12-16 13:12:04 | ERROR | Executor | App not found in file system: whatsapp
+2026-12-19 16:46:17 | INFO | Executor | Groq intent parsed | {'intent': 'question', 'type': 'information', 'target': 'greeting', 'parameters': ''}
+2026-12-19 16:46:17 | INFO | ResearchAgent | Starting research and summary | hello
+2026-12-19 16:46:17 | INFO | ResearchAgent | Searching via Serper.dev | hello
+2026-12-19 16:47:22 | INFO | Executor | Groq intent parsed | {'intent': 'question', 'type': 'information', 'target': 'gst', 'parameters': 'short'}
+2026-12-19 16:47:22 | INFO | ResearchAgent | Starting research and summary | tell me about gst in the short
+2026-12-19 16:47:22 | INFO | ResearchAgent | Searching via Serper.dev | tell me about gst in the short
+2026-12-19 16:48:40 | INFO | Executor | Groq intent parsed | {'intent': 'question', 'type': 'information', 'target': 'tech daily news', 'parameters': ''}
+2026-12-19 16:48:41 | INFO | ResearchAgent | Starting research and summary | tell me about tech daily news
+2026-12-19 16:48:41 | INFO | ResearchAgent | Searching via Serper.dev | tell me about tech daily news
